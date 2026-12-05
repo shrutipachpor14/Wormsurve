@@ -1,0 +1,72 @@
+worm.shift();
+
+        document.getElementById("message").textContent =
+            "Keep going!";
+
+    }
+
+    if(active) render();
+}
+
+
+// PAUSE AND RESUME
+
+function pauseGame() {
+
+    if(!active) return;
+
+    paused = !paused;
+
+    document.getElementById("pauseBtn").textContent =
+        paused ? "RESUME" : "PAUSE";
+
+    document.getElementById("message").textContent =
+        paused ? "Game Paused" : "Game Resumed";
+}
+
+
+// GAME OVER
+
+function finishGame() {
+
+    active = false;
+
+    clearInterval(gameInterval);
+    clearInterval(timerInterval);
+
+    document.getElementById("finalTime").textContent =
+        formatTime(seconds);
+
+    document.getElementById("finalScore").textContent =
+        score;
+
+    document.getElementById("game").classList.add("hidden");
+
+    document.getElementById("over").classList.remove("hidden");
+}
+
+
+// KEYBOARD CONTROLS
+
+document.addEventListener("keydown", function(event) {
+
+    const keys = {
+        ArrowUp:"up",
+        ArrowDown:"down",
+        ArrowLeft:"left",
+        ArrowRight:"right"
+    };
+
+    if(keys[event.key] && active) {
+
+        event.preventDefault();
+
+        changeDirection(keys[event.key]);
+    }
+
+});
+
+</script>
+
+</body>
+</html>
